@@ -16,9 +16,11 @@ export const ENTITIES = {
     sleepMode: 'scene.sleep_mode',
   },
   ac: {
-    climate: 'climate.living_room_gree_ac_gree_9785',
+    climate: 'climate.living_room_gree_9785',
     xFan: 'switch.living_room_gree_ac_automatikus_x_fan',
     beep: 'switch.living_room_gree_ac_csipogo',
+    insideTemperature: "sensor.living_room_gree_9785_belteri_homerseklet",
+    outsideTemperature: "sensor.gree_9785_kulteri_homerseklet"
   },
   tv: {
     mediaPlayer: 'media_player.living_room_vidaa_smart_tv',

@@ -1,4 +1,4 @@
-import { useClimate, type ClimateAttributes } from 'hass-react';
+import { useClimate, useEntity, type ClimateAttributes } from 'hass-react';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
@@ -52,7 +52,8 @@ export function Climate() {
     isUnavailable,
   } = useClimate(ENTITIES.ac.climate);
   const unit = useTemperatureUnit();
-  const { target_temp_step, outside_temperature } = attributes as GreeAttributes;
+  const { target_temp_step } = attributes as GreeAttributes;
+  const { state: outside_temperature } = useEntity(ENTITIES.ac.outsideTemperature);
   const step = target_temp_step || 1;
 
   // a local copy, so the number moves right away - reset whenever the AC reports a new target
