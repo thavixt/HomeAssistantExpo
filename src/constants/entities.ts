@@ -19,8 +19,11 @@ export const ENTITIES = {
     climate: 'climate.living_room_gree_9785',
     xFan: 'switch.living_room_gree_ac_automatikus_x_fan',
     beep: 'switch.living_room_gree_ac_csipogo',
-    insideTemperature: "sensor.living_room_gree_9785_belteri_homerseklet",
-    outsideTemperature: "sensor.gree_9785_kulteri_homerseklet"
+    // a calculated value from a custom sensor in HA, the climate entity's own reading is off
+    // see HA Gree A/C v5 issue: https://github.com/RobHofmann/HomeAssistant-GreeClimateComponent/issues/592
+    insideTemperature: 'sensor.living_room_gree_9785_corrected_indoor_temperature',
+    // from HA Gree A/C v5, outside temperature is reported with a custom sensor entity
+    outsideTemperature: 'sensor.gree_9785_kulteri_homerseklet',
   },
   tv: {
     mediaPlayer: 'media_player.living_room_vidaa_smart_tv',

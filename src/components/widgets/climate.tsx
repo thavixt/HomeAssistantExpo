@@ -28,7 +28,6 @@ const toLabel = (value: string) =>
 /* attributes the Gree reports that hass-react doesn't type */
 type GreeAttributes = ClimateAttributes & {
   target_temp_step?: number;
-  outside_temperature?: number;
 };
 
 /* the options come from the entity, so they always match what the AC actually supports */
@@ -36,7 +35,6 @@ const toOptions = (values: string[]) => values.map((value) => ({ label: toLabel(
 
 export function Climate() {
   const {
-    currentTemperature,
     targetTemperature,
     setTemperature,
     attributes,
@@ -53,7 +51,10 @@ export function Climate() {
   } = useClimate(ENTITIES.ac.climate);
   const unit = useTemperatureUnit();
   const { target_temp_step } = attributes as GreeAttributes;
-  const { state: outside_temperature } = useEntity(ENTITIES.ac.outsideTemperature);
+  // the climate entity's own current_temperature is off, so a corrected sensor is shown instead
+  const { state: _insideTemperature } = useEntity(ENTITIES.ac.insideTemperature);
+  const insideTemperature = _insideTemperature ? Math.round(+_insideTemperature) : undefined;
+  const { state: outsideTemperature } = useEntity(ENTITIES.ac.outsideTemperature);
   const step = target_temp_step || 1;
 
   // a local copy, so the number moves right away - reset whenever the AC reports a new target
@@ -96,10 +97,10 @@ export function Climate() {
       right={
         <View style={styles.readings}>
           <ThemedText type="small" themeColor="textSecondary">
-            {currentTemperature ?? '–'} {unit} inside
+            {insideTemperature ?? '–'} {unit} inside
           </ThemedText>
           <ThemedText type="small" themeColor="textSecondary">
-            {outside_temperature ?? '–'} {unit} outside
+            {outsideTemperature ?? '–'} {unit} outside
           </ThemedText>
         </View>
       }>
