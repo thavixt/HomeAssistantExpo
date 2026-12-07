@@ -62,7 +62,7 @@ export const ENTITIES = {
     /* shown in the Security card, in this order */
     camera: {
       /* MJPEG camera, streaming from the motionEye add-on */
-      livingRoom: 'camera.camera_1',
+      livingRoom: 'camera.living_room_camera1',
     },
   },
   /* the Raspberry Pi running HA */
